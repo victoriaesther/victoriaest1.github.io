@@ -1,6 +1,6 @@
-# Victoria G. Foïde — Portfolio
+# Victoria Esther — Portfolio
 
-Personal portfolio website for Victoria G. Foïde, UX/UI Designer & Frontend Developer based in Fribourg, Switzerland.
+Personal portfolio website for Victoria Esther, UX/UI Designer & Frontend Developer based in Fribourg, Switzerland.
 
 Live at: `https://yourusername.github.io/portfolio/victoria-portfolio-v2.html`
 
