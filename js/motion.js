@@ -73,7 +73,7 @@
     var b = sky.getBoundingClientRect(),
       e = $('.email', t).getBoundingClientRect(),
       c = sky.getContext('2d'),
-      rx = e.width / 2 + 90,
+      rx = Math.max(e.width, a.width) / 2 + 60,
       ry = a.height / 2 + 60;
     c.save();
     c.globalAlpha = 1;
@@ -178,8 +178,8 @@
       s = sky.getBoundingClientRect();
     if (d.dataset.end === '1') {
       /* no name to finish: the light goes back up, and stays as the brightest star */
-      if (s.top > innerHeight * 0.35) return null;
-      return ease({ x: s.left + s.width * 0.885, y: s.top + s.height * 0.43, w: 5, h: 5 });
+      if (innerWidth > 860 || scrollY + innerHeight < d.scrollHeight - s.height * 0.35) return null;
+      return ease({ x: s.left + s.width * 0.885, y: s.top + s.height * 0.5, w: 5, h: 5 });
     }
     if (s.top > innerHeight * 0.55 || scrollY < 40) {
       if (s.top > innerHeight) shown = false;
@@ -527,7 +527,7 @@
     var p = 0;
     if (d.getAttribute('data-view') === 'home') {
       var a = $('#floor-3').getBoundingClientRect().top + scrollY,
-        z = fin.getBoundingClientRect().top + scrollY - innerHeight * 0.4;
+        z = Math.min(fin.getBoundingClientRect().top + scrollY - innerHeight * 0.4, d.scrollHeight - innerHeight - 40);
       p = clamp((scrollY - a) / (z - a));
     }
     if (p === dusk) return;

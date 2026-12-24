@@ -7933,3 +7933,71 @@ html:not([data-theme='dark']) .cvd::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==== the bridge at the end: a strip instead of a full screen ==== */
+html[data-end='1'][data-view='home'] .night {
+  height: calc(160px + 15.6vw) !important;
+}
+html[data-end='1'][data-view='home'] .night .night-land {
+  height: 35vw;
+  bottom: -8.8vw;
+}
+html[data-end='1'][data-view='home'] .night .talk.reach {
+  top: 50px !important;
+}
+@media (min-width: 1000px) {
+  html[data-end='1'][data-view='home'] .night .talk {
+    position: absolute !important;
+    inset: 52px var(--pad) auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+  }
+  html[data-end='1'][data-view='home'] .night .talk .mail {
+    margin: 0 !important;
+  }
+  html[data-end='1'][data-view='home'] .night .talk .email {
+    margin: 0 !important;
+    font-size: clamp(38px, 3.75vw, 76px) !important;
+  }
+  html[data-end='1'][data-view='home'] .night .talk .elsewhere {
+    margin: 0 !important;
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 999px) {
+  html[data-end='1'][data-view='home'] .night {
+    height: calc(230px + 24vw) !important;
+  }
+  html[data-end='1'][data-view='home'] .night .night-land {
+    height: 52vw;
+    bottom: -11vw;
+  }
+}
+@media (max-width: 560px) {
+  html[data-end='1'][data-view='home'] .night {
+    height: calc(238px + 33vw) !important;
+  }
+  html[data-end='1'][data-view='home'] .night .night-land {
+    height: 70vw;
+    bottom: -16vw;
+  }
+}
+/* no edge where the scene begins: its sky and its stars fade in */
+html[data-end='1'][data-view='home']:not([data-theme='dark']) .night {
+  background: linear-gradient(#dde3ef00, #dde3ef 45%, #cad3e6 82%) !important;
+}
+html[data-end='1'][data-view='home'][data-theme='dark'] .night {
+  background: linear-gradient(#131e2b00, #131e2b 45%, #253342 82%) !important;
+}
+.night canvas {
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
