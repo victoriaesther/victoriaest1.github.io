@@ -8001,3 +8001,8 @@ html[data-end='1'][data-view='home'][data-theme='dark'] .night {
   -webkit-mask-image: linear-gradient(transparent, #000 45%);
   mask-image: linear-gradient(transparent, #000 45%);
 }
+/* the evening colour reaches one pixel past the menu, so no hairline shows under it */
+.site-nav > .nd {
+  inset: 0 0 -1px !important;
+  height: auto !important;
+}
