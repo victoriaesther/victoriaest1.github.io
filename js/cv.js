@@ -37,6 +37,10 @@
     t('Computer Science student · Project Manager IT', 'Étudiante en informatique · Project Manager IT') +
     '</p><div class="cv-act"><a class="cv-main" href="mailto:contact@victoriaesther.com">' +
     t('Email me', 'M’écrire') +
+    '</a><a class="cv-dl" download href="cv/Victoria-Esther-CV-' +
+    t('EN', 'FR') +
+    '.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>' +
+    t('Download CV', 'Télécharger le CV') +
     '</a><a href="' +
     $('.me .acts a[href*="linkedin"]').href +
     '" target="_blank" rel="noopener">LinkedIn</a></div></header>' +

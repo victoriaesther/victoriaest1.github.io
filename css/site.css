@@ -8006,3 +8006,21 @@ html[data-end='1'][data-view='home'][data-theme='dark'] .night {
   inset: 0 0 -1px !important;
   height: auto !important;
 }
+
+.cv-act .cv-dl {
+  gap: 9px;
+}
+.cv-dl svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 560px) {
+  .cv-act .cv-dl {
+    order: 3;
+  }
+}
