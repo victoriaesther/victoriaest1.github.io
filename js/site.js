@@ -1,4 +1,4 @@
-// Pages, theme, language, the About elevator and the Contact board.
+// Pages, theme, language, the About drawings and the Contact board.
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -167,7 +167,7 @@
         doc.setAttribute('data-theme', t);
         themeLabel();
         var meta = $('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0F17' : '#FBFCFB');
+        if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0F17' : '#FCFCFD');
       };
       store('ve-theme2', t);
       window.Motion ? Motion.swap(turn) : turn();
@@ -240,60 +240,8 @@
   tick();
   setInterval(tick, 20000);
 
-  // About: the elevator and the drawings
-  var floors = $$('.floor');
-  if (floors.length) {
-    var floor = 0;
-    var ebuttons = $$('#elev-buttons button');
-    var CODES = ['06', '05', '04', '03', '02', '01', 'G'];
-    var setFloor = function (i) {
-      var up = i < floor;
-      floor = i;
-      floors.forEach(function (f, k) {
-        f.classList.toggle('is-on', k === i);
-      });
-      if (window.Building) window.Building.go(i);
-      ebuttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', String(+b.getAttribute('data-go') === i));
-      });
-      var d = $('#elev-digit');
-      d.textContent = CODES[i];
-      if (!reduce) {
-        d.classList.remove('flip-in');
-        void d.offsetWidth;
-        d.classList.add('flip-in');
-      }
-      $('#elev-arrow').classList.toggle('down', !up);
-      $('#elev-name').textContent = W().floors[i];
-      if (chip && current === 'home') chip.textContent = CODES[i];
-    };
-    ebuttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = +b.getAttribute('data-go');
-        setFloor(i);
-        if (window.Motion && !reduce) Motion.to(floors[i]);
-        else floors[i].scrollIntoView();
-      });
-    });
-    var onScroll = function () {
-      if (current !== 'home') return;
-      var line = window.innerHeight * 0.45,
-        best = 0;
-      floors.forEach(function (f, k) {
-        if (f.getBoundingClientRect().top < line) best = k;
-      });
-      if (best !== floor) setFloor(best);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    hooks.enter.home = function () {
-      floor = -1;
-      setFloor(0);
-    };
-    hooks.lang.push(function () {
-      var f = floor;
-      setFloor(f < 0 ? 0 : f);
-    });
-
+  // About: the drawings
+  {
     /* drawings: drag the sheets around the table (desktop) */
     var table = $('#drawing-table');
     if (table) {
@@ -335,12 +283,9 @@
           s.style.setProperty('--x', Math.round(base * Math.min(1, (w - 200) / 690)) + 'px');
         });
       };
-      hooks.enter.home = (function (prev) {
-        return function () {
-          prev();
-          requestAnimationFrame(fit);
-        };
-      })(hooks.enter.home);
+      hooks.enter.home = function () {
+        requestAnimationFrame(fit);
+      };
       window.addEventListener('resize', fit);
     }
   }

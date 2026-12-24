@@ -503,13 +503,12 @@
       });
     }
     d.classList.toggle('moved', scrollY > innerHeight * 0.12);
-    d.classList.toggle('riding', k === 'me');
     return null;
   }
   function atHome() {
     var dock = $('.me h1 .dock');
     if (!dock) return null;
-    if (innerWidth > 860 && on1 && on1 !== 'me' && scrollY > innerHeight * 0.12)
+    if (innerWidth > 860 && on1 && scrollY > innerHeight * 0.12)
       dock = $('.index.i' + (d.dataset.i === '3' ? 'b' : 'a') + ' [data-k="' + on1 + '"] i');
     var b = dock.getBoundingClientRect(),
       t = { x: b.left, y: b.top, w: b.width, h: b.height };
@@ -541,15 +540,6 @@
   }
   addEventListener('scroll', evening, { passive: true });
   document.addEventListener('page:enter', evening);
-  /* the elevator stands beside the floors: in my place on a wide screen, above them on a phone */
-  var tall = matchMedia('(max-width: 860px)'),
-    house = $('.elevator');
-  function park() {
-    tall.matches ? $('.tower').prepend(house) : $('.swap').append(house);
-  }
-  park();
-  tall.addEventListener('change', park);
-
   /* Scennari Plan: the typefaces I compared */
   $$('#faces .pick button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -571,7 +561,7 @@
       },
       { rootMargin: '80px' },
     );
-    $$('.finale,.floor,.elevator,.wall .card,.case .dev').forEach(function (x) {
+    $$('.finale,.floor,.wall .card,.case .dev').forEach(function (x) {
       rest.observe(x);
     });
   }

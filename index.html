@@ -115,7 +115,7 @@
     </nav>
 
     <main id="main" tabindex="-1">
-      <!-- One scroll: work, skills, about with the elevator, contact -->
+      <!-- One scroll: work, skills, about, contact -->
       <section class="view page base" id="home" aria-label="Home">
         <div class="idea i1">
           <aside class="me">
@@ -150,27 +150,6 @@
                   </p>
                 </div>
               </div>
-              <aside class="elevator" aria-label="Floors">
-                <div class="elev-display">
-                  <span class="elev-k" data-i18n="floor3">FLOOR</span
-                  ><span class="elev-v"
-                    ><span class="ride" id="elev-arrow" aria-hidden="true"
-                      ><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span
-                    ><span class="elev-digit" id="elev-digit">06</span></span
-                  >
-                </div>
-                <p class="elev-name" id="elev-name">Top floor · welcome in</p>
-                <div class="building" id="building" aria-hidden="true"></div>
-                <nav class="elev-buttons" id="elev-buttons" aria-label="Go to floor" data-i18n-label="a.goto">
-                  <button type="button" data-go="0" aria-pressed="true" aria-label="Floor 06, Top floor">06</button
-                  ><button type="button" data-go="1" aria-pressed="false" aria-label="Floor 05, Experience">05</button
-                  ><button type="button" data-go="2" aria-pressed="false" aria-label="Floor 04, Education">04</button
-                  ><button type="button" data-go="3" aria-pressed="false" aria-label="Floor 03, Toolbox">03</button
-                  ><button type="button" data-go="4" aria-pressed="false" aria-label="Floor 02, Certifications">02</button
-                  ><button type="button" data-go="5" aria-pressed="false" aria-label="Floor 01, Studio">01</button
-                  ><button type="button" data-go="6" aria-pressed="false" aria-label="Floor G, Garden">G</button>
-                </nav>
-              </aside>
             </div>
           </aside>
           <div class="wall">
@@ -303,19 +282,18 @@
               <span id="p-about"></span>
               <header class="page-head">
                 <div>
-                  <h2 id="about-title" data-i18n="a.title">
-                    I like the whole path of a digital product: understanding what people need, deciding what to build, and then building
-                    it.
-                  </h2>
+                  <h2 id="about-title" data-i18n="a.title">I write software that starts with <span class="it">people.</span></h2>
                 </div>
                 <div class="page-head-side">
-                  <p data-i18n="a.intro">For me that means Figma first, then code.</p>
+                  <p data-i18n="a.intro">
+                    I love coding, and I’m just as curious about UX psychology and <span class="nb">human-centred</span> design: how people
+                    think, what they expect, and where they hesitate.
+                  </p>
                 </div>
               </header>
               <div class="tower">
                 <div class="floors">
                   <article class="floor lobby is-on" id="floor-0" data-floor="0">
-                    <p class="floor-k">06 · <span data-i18n="a.k0">TOP FLOOR</span></p>
                     <div class="lobby-grid">
                       <div class="pass">
                         <span class="lanyard" aria-hidden="true"></span>
@@ -327,8 +305,7 @@
                       <div>
                         <h2 data-i18n="a.h0">Welcome <span class="it">in.</span></h2>
                         <p class="floor-lede" data-i18n="a.p0">
-                          Take the elevator down: work first, then studies, tools, courses, my drawings, and the things I love outside of
-                          tech.
+                          The essentials are right here. My work, studies and skills come next, and the pink plus hides a little surprise.
                         </p>
                         <dl class="facts-dl">
                           <div>
@@ -350,10 +327,137 @@
                         </dl>
                       </div>
                     </div>
+                    <div class="extra" id="extra-draw">
+                      <div class="extra-h">
+                        <span class="extra-i" data-art="pen" aria-hidden="true"></span>
+                        <div>
+                          <h4 data-i18n="a.k5">I draw</h4>
+                          <p class="floor-sub" data-i18n="a.p5">Some drawings I made in the past.</p>
+                        </div>
+                        <p class="hint" aria-hidden="true" data-i18n="a.drag">Drag the sheets around</p>
+                      </div>
+                      <div class="table" id="drawing-table" role="group" aria-label="Drawings" data-i18n-label="a.drawings">
+                        <figure class="sheet" style="--x: 30px; --y: 50px; --r: -4deg">
+                          <img
+                            decoding="async"
+                            src="img/drawing-1.webp"
+                            width="260"
+                            height="369"
+                            alt="Colour pencil drawing of a woman with green eyes, flowers on her lashes and a blue third eye"
+                            draggable="false"
+                          />
+                          <figcaption data-i18n="a.c1">Colour pencil</figcaption>
+                        </figure>
+                        <figure class="sheet" style="--x: 250px; --y: 30px; --r: 3deg">
+                          <img
+                            decoding="async"
+                            src="img/drawing-2.webp"
+                            width="260"
+                            height="369"
+                            alt="Pencil drawing of a man looking up, with round glasses and loose hair"
+                            draggable="false"
+                          />
+                          <figcaption data-i18n="a.c2">Pencil</figcaption>
+                        </figure>
+                        <figure class="sheet" style="--x: 470px; --y: 70px; --r: -2deg">
+                          <img
+                            decoding="async"
+                            src="img/drawing-3.webp"
+                            width="260"
+                            height="369"
+                            alt="Pencil drawing of three eyes holding a clock, the moon and a city, with the words The time is ticking to the moon"
+                            draggable="false"
+                          />
+                          <figcaption data-i18n="a.c3">The time is ticking to the moon</figcaption>
+                        </figure>
+                        <figure class="sheet" style="--x: 690px; --y: 36px; --r: 5deg">
+                          <img
+                            decoding="async"
+                            src="img/drawing-4.webp"
+                            width="260"
+                            height="369"
+                            alt="Pencil drawing of a baby with big glasses"
+                            draggable="false"
+                          />
+                          <figcaption data-i18n="a.c4">Pencil</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                    <div class="extra" id="extra-more">
+                      <div class="duo">
+                        <div>
+                          <div class="extra-h">
+                            <span class="extra-i" data-art="dress" aria-hidden="true"></span>
+                            <h4 data-i18n="a.lux">Luxury &amp; craftsmanship</h4>
+                          </div>
+                          <p data-i18n="a.luxp">
+                            What draws me to luxury is the exclusivity: pieces made in small numbers, by hand, that not everyone gets to
+                            own. Walking through the Dior gallery made that very real.
+                          </p>
+                          <div class="dior">
+                            <img
+                              decoding="async"
+                              src="img/dior-colour-wall.webp"
+                              width="420"
+                              height="560"
+                              alt="A wall of miniature Dior dresses, bags and shoes sorted by colour, above a spiral staircase"
+                            /><img
+                              decoding="async"
+                              src="img/dior-wildflower-dress.webp"
+                              width="300"
+                              height="400"
+                              alt="A strapless Dior gown embroidered with wildflowers"
+                            /><img
+                              decoding="async"
+                              src="img/dior-lace-dress.webp"
+                              width="300"
+                              height="400"
+                              alt="A Dior corset gown in ivory and gold lace under a sheer cape"
+                            />
+                          </div>
+                          <p class="dior-cap" data-i18n="a.diorcap">My photos · Dior gallery</p>
+                        </div>
+                        <div>
+                          <div class="extra-h">
+                            <span class="extra-i" data-art="car" aria-hidden="true"></span>
+                            <h4>Formula 1</h4>
+                          </div>
+                          <p data-i18n="a.f1p">
+                            A friend got me into it, and now I watch the races. I'm a Mercedes and McLaren fan, and the drivers themselves
+                            are a big part of why I tune in.
+                          </p>
+                          <figure class="f1pic">
+                            <img
+                              src="https://images.unsplash.com/photo-1789123472411-8dfd5c149bf0?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                              width="900"
+                              height="600"
+                              loading="lazy"
+                              alt="A Formula 1 car taking the Parabolica curve at Monza, blurred by speed"
+                            />
+                            <figcaption>
+                              <span data-i18n="a.f1cap">Monza, Parabolica</span> · <span data-i18n="a.f1by">Photo by</span>
+                              <a
+                                href="https://unsplash.com/@nenadkaevik?utm_source=victoriaesther&amp;utm_medium=referral"
+                                rel="noopener"
+                                target="_blank"
+                                >Nenad Kaevik</a
+                              >
+                              <span data-i18n="a.f1on">on</span>
+                              <a
+                                href="https://unsplash.com/photos/R6KqSRMscSI?utm_source=victoriaesther&amp;utm_medium=referral"
+                                rel="noopener"
+                                target="_blank"
+                                >Unsplash</a
+                              >
+                            </figcaption>
+                          </figure>
+                        </div>
+                      </div>
+                    </div>
                   </article>
 
                   <article class="floor" id="floor-1" data-floor="1">
-                    <p class="floor-k">05 · <span data-i18n="a.k1">EXPERIENCE</span></p>
+                    <p class="floor-k"><span data-i18n="a.k1">EXPERIENCE</span></p>
                     <div class="floor-row">
                       <h2>Junior Entreprise <span class="it">Fribourg</span></h2>
                       <span class="chip" data-i18n="a.e.date">Oct 2026 – Present</span>
@@ -382,7 +486,7 @@
                   </article>
 
                   <article class="floor" id="floor-2" data-floor="2">
-                    <p class="floor-k">04 · <span data-i18n="a.k2">EDUCATION</span></p>
+                    <p class="floor-k"><span data-i18n="a.k2">EDUCATION</span></p>
                     <div class="floor-row">
                       <h2 data-i18n="a.u">University of <span class="it">Fribourg</span></h2>
                       <span class="chip">2026 – 2029</span>
@@ -408,7 +512,7 @@
                   </article>
 
                   <article class="floor" id="floor-3" data-floor="3">
-                    <p class="floor-k">03 · <span data-i18n="a.k3">TOOLBOX</span></p>
+                    <p class="floor-k"><span data-i18n="a.k3">TOOLBOX</span></p>
                     <h2 data-i18n="a.h3">Tools &amp; <span class="it">skills</span></h2>
                     <div class="skills">
                       <div>
@@ -452,7 +556,7 @@
                   </article>
 
                   <article class="floor" id="floor-4" data-floor="4">
-                    <p class="floor-k">02 · <span data-i18n="a.k4">CERTIFICATIONS</span></p>
+                    <p class="floor-k"><span data-i18n="a.k4">CERTIFICATIONS</span></p>
                     <h2 data-i18n="a.h4">Courses I <span class="it">completed</span></h2>
                     <ul class="rows">
                       <li><span>Business Concept Fribourg</span><span>Venturelab · Dec 2026</span></li>
@@ -460,131 +564,6 @@
                       <li><span>IBM AI Engineering Professional Certificate</span><span>IBM · Coursera</span></li>
                       <li><span>IBM Data Science Professional Certificate</span><span>IBM · Coursera</span></li>
                     </ul>
-                  </article>
-
-                  <article class="floor" id="floor-5" data-floor="5">
-                    <div class="floor-row end">
-                      <div>
-                        <p class="floor-k">01 · <span data-i18n="a.k5">STUDIO</span></p>
-                        <h2 data-i18n="a.h5">Off the <span class="it">screen</span></h2>
-                        <p class="floor-sub" data-i18n="a.p5">Some drawings I made in the past.</p>
-                      </div>
-                      <p class="hint" aria-hidden="true" data-i18n="a.drag">Drag the sheets around</p>
-                    </div>
-                    <div class="table" id="drawing-table" role="group" aria-label="Drawings" data-i18n-label="a.drawings">
-                      <figure class="sheet" style="--x: 30px; --y: 50px; --r: -4deg">
-                        <img
-                          decoding="async"
-                          src="img/drawing-1.webp"
-                          width="260"
-                          height="369"
-                          alt="Colour pencil drawing of a woman with green eyes, flowers on her lashes and a blue third eye"
-                          draggable="false"
-                        />
-                        <figcaption data-i18n="a.c1">Colour pencil</figcaption>
-                      </figure>
-                      <figure class="sheet" style="--x: 250px; --y: 30px; --r: 3deg">
-                        <img
-                          decoding="async"
-                          src="img/drawing-2.webp"
-                          width="260"
-                          height="369"
-                          alt="Pencil drawing of a man looking up, with round glasses and loose hair"
-                          draggable="false"
-                        />
-                        <figcaption data-i18n="a.c2">Pencil</figcaption>
-                      </figure>
-                      <figure class="sheet" style="--x: 470px; --y: 70px; --r: -2deg">
-                        <img
-                          decoding="async"
-                          src="img/drawing-3.webp"
-                          width="260"
-                          height="369"
-                          alt="Pencil drawing of three eyes holding a clock, the moon and a city, with the words The time is ticking to the moon"
-                          draggable="false"
-                        />
-                        <figcaption data-i18n="a.c3">The time is ticking to the moon</figcaption>
-                      </figure>
-                      <figure class="sheet" style="--x: 690px; --y: 36px; --r: 5deg">
-                        <img
-                          decoding="async"
-                          src="img/drawing-4.webp"
-                          width="260"
-                          height="369"
-                          alt="Pencil drawing of a baby with big glasses"
-                          draggable="false"
-                        />
-                        <figcaption data-i18n="a.c4">Pencil</figcaption>
-                      </figure>
-                    </div>
-                  </article>
-
-                  <article class="floor" id="floor-6" data-floor="6">
-                    <p class="floor-k">G · <span data-i18n="a.k6">GARDEN</span></p>
-                    <h2 data-i18n="a.h6">Beyond <span class="it">technology</span></h2>
-                    <div class="duo">
-                      <div>
-                        <h3 data-i18n="a.lux">Luxury &amp; craftsmanship</h3>
-                        <p data-i18n="a.luxp">
-                          What draws me to luxury is the exclusivity: pieces made in small numbers, by hand, that not everyone gets to own.
-                          Walking through the Dior gallery made that very real.
-                        </p>
-                        <div class="dior">
-                          <img
-                            decoding="async"
-                            src="img/dior-colour-wall.webp"
-                            width="420"
-                            height="560"
-                            alt="A wall of miniature Dior dresses, bags and shoes sorted by colour, above a spiral staircase"
-                          /><img
-                            decoding="async"
-                            src="img/dior-wildflower-dress.webp"
-                            width="300"
-                            height="400"
-                            alt="A strapless Dior gown embroidered with wildflowers"
-                          /><img
-                            decoding="async"
-                            src="img/dior-lace-dress.webp"
-                            width="300"
-                            height="400"
-                            alt="A Dior corset gown in ivory and gold lace under a sheer cape"
-                          />
-                        </div>
-                        <p class="dior-cap" data-i18n="a.diorcap">My photos · Dior gallery</p>
-                      </div>
-                      <div>
-                        <h3>Formula 1</h3>
-                        <p data-i18n="a.f1p">
-                          A friend got me into it, and now I watch the races. I'm a Mercedes and McLaren fan, and the drivers themselves are
-                          a big part of why I tune in.
-                        </p>
-                        <figure class="f1pic">
-                          <img
-                            src="https://images.unsplash.com/photo-1789123472411-8dfd5c149bf0?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
-                            width="900"
-                            height="600"
-                            loading="lazy"
-                            alt="A Formula 1 car taking the Parabolica curve at Monza, blurred by speed"
-                          />
-                          <figcaption>
-                            <span data-i18n="a.f1cap">Monza, Parabolica</span> · <span data-i18n="a.f1by">Photo by</span>
-                            <a
-                              href="https://unsplash.com/@nenadkaevik?utm_source=victoriaesther&amp;utm_medium=referral"
-                              rel="noopener"
-                              target="_blank"
-                              >Nenad Kaevik</a
-                            >
-                            <span data-i18n="a.f1on">on</span>
-                            <a
-                              href="https://unsplash.com/photos/R6KqSRMscSI?utm_source=victoriaesther&amp;utm_medium=referral"
-                              rel="noopener"
-                              target="_blank"
-                              >Unsplash</a
-                            >
-                          </figcaption>
-                        </figure>
-                      </div>
-                    </div>
                   </article>
                 </div>
               </div>
@@ -1882,9 +1861,10 @@
     <script src="js/lenis.min.js"></script>
     <script src="js/french.js"></script>
     <script src="js/french-cases.js"></script>
-    <script src="js/building.js"></script>
     <script src="js/site.js"></script>
     <script src="js/cards.js"></script>
+    <script src="js/cv.js"></script>
+    <script src="js/fit.js"></script>
     <script src="js/motion.js"></script>
     <script src="js/light.js"></script>
   </body>

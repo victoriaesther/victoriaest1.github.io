@@ -255,8 +255,6 @@ Object.assign(window.FRENCH, {
   p4z2: 'Un jour est marqué avant le renouvellement, quand il est encore temps de décider.',
   'a.k0': 'DERNIER ÉTAGE',
   'a.k6': 'JARDIN',
-  'a.p0':
-    'Prenez l’ascenseur : d’abord le travail, puis les études, les outils, les cours, mes dessins, et ce que j’aime en dehors de la tech.',
   p1ap2:
     'Elle fait partie de Scennari, la petite famille d’apps que je développe, et elle ne fait qu’une chose : aider un groupe à se mettre d’accord sur la date et l’activité.',
   p1b_3t: 'Les liens.',
