@@ -81,7 +81,16 @@
     var r = k.getBoundingClientRect();
     return r.height ? { x: r.left, y: r.top, w: Math.max(4, r.width), h: r.height } : null;
   }
+  var until = performance.now() + 4000,
+    awake = false;
+  function wake(ms) {
+    until = Math.max(until, performance.now() + ms);
+    if (awake) return;
+    awake = true;
+    requestAnimationFrame(frame);
+  }
   function frame(t) {
+    var was = now.x + now.y + now.h;
     if (intro && window.preLight) intro = 0;
     if (intro) {
       var q = Math.min(1, (t - intro) / 620),
@@ -112,11 +121,13 @@
     cab.style.transform =
       'translate(' + now.x.toFixed(2) + 'px,' + now.y.toFixed(2) + 'px) scale(' + now.w.toFixed(2) + ',' + now.h.toFixed(2) + ')';
     cursor();
-    requestAnimationFrame(frame);
+    if (t < until || from || intro || on || window.preLight || Math.abs(now.x + now.y + now.h - was) > 0.05) requestAnimationFrame(frame);
+    else awake = false;
   }
   document.addEventListener('page:enter', function () {
     docks();
-    if (!intro) go(0);
+    if (!intro && !(window.Motion && Motion.morph)) go(0);
+    wake(2000);
   });
   document.addEventListener('page:lang', function () {
     docks();
@@ -150,7 +161,10 @@
         on = o;
         cur.classList.toggle('on', o);
       }
-      if (o) label();
+      if (o) {
+        label();
+        wake(300);
+      }
     },
     { passive: true },
   );
@@ -171,5 +185,19 @@
   }
   docks();
   nums();
-  requestAnimationFrame(frame);
+  wake(4000);
+  addEventListener(
+    'scroll',
+    function () {
+      wake(500);
+    },
+    { passive: true },
+  );
+  document.addEventListener('page:lang', function () {
+    wake(900);
+  });
+  if (window.ResizeObserver)
+    new ResizeObserver(function () {
+      wake(500);
+    }).observe(document.body);
 })();

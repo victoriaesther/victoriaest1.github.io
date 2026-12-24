@@ -17,21 +17,26 @@
   };
   var lenis = null;
   if (!still && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.95 });
+    lenis = new Lenis({ lerp: 0.09 });
     (function f(t) {
       lenis.raf(t);
       requestAnimationFrame(f);
     })(performance.now());
   }
-  var token = 0,
-    src = null,
-    cur = function () {
-      return document.getElementById(d.getAttribute('data-view'));
-    };
 
   var clamp = function (x) {
     return x < 0 ? 0 : x > 1 ? 1 : x;
   };
+  /* everything is measured first and written at the end of the frame, so the browser lays the page out only once */
+  var todo = [];
+  function later(f) {
+    if (todo.push(f) === 1)
+      requestAnimationFrame(function () {
+        todo.splice(0).forEach(function (g) {
+          g();
+        });
+      });
+  }
   /* the screens keep working while you look at them */
   if (!still)
     setInterval(function () {
@@ -83,26 +88,31 @@
     c.restore();
   }
   function stars() {
-    paint(sky);
-    room();
+    if (paint(sky) !== false) room();
     paint(dome);
   }
   function drift() {
-    var y = scrollY / innerHeight,
-      o =
-        d.getAttribute('data-view') === 'home' && d.dataset.i === '3' && d.getAttribute('data-theme') === 'dark'
-          ? clamp((1.25 - fin.getBoundingClientRect().top / innerHeight) / 0.7) * 0.9
-          : 0;
-    dome.style.visibility = o ? 'visible' : 'hidden';
-    dome.style.opacity = o;
-    if (o) dome.style.transform = 'translate3d(0,' + (clamp(fin.getBoundingClientRect().top / innerHeight) * 60 - 60).toFixed(1) + 'px,0)';
+    var o =
+      d.getAttribute('data-view') === 'home' && d.dataset.i === '3' && d.getAttribute('data-theme') === 'dark'
+        ? clamp((1.25 - fin.getBoundingClientRect().top / innerHeight) / 0.7) * 0.9
+        : 0;
+    if (!o && !dome.o) return;
+    var up = 'translate3d(0,' + (clamp(fin.getBoundingClientRect().top / innerHeight) * 60 - 60).toFixed(1) + 'px,0)';
+    dome.o = o;
+    later(function () {
+      dome.style.visibility = o ? 'visible' : 'hidden';
+      dome.style.opacity = o;
+      dome.style.transform = up;
+    });
   }
   addEventListener('scroll', drift, { passive: true });
   function paint(sky, night) {
     var w = sky.clientWidth,
       h = sky.clientHeight,
-      q = Math.min(2, devicePixelRatio || 1);
-    if (!w) return;
+      q = Math.min(2, devicePixelRatio || 1),
+      key = w + 'x' + h + d.getAttribute('data-theme');
+    if (!w || sky.key === key) return false;
+    sky.key = key;
     sky.width = w * q;
     sky.height = h * q;
     var c = sky.getContext('2d'),
@@ -221,8 +231,8 @@
   function play(el, delay) {
     $$('.w>span', el).forEach(function (s, i) {
       s.animate([{ transform: 'translateY(125%)' }, { transform: 'none' }], {
-        duration: 1200,
-        delay: (delay || 0) + i * 50,
+        duration: 1150,
+        delay: (delay || 0) + i * 45,
         easing: OUT,
         fill: 'backwards',
       });
@@ -241,20 +251,11 @@
     els.forEach(function (e, i) {
       e.animate(
         [
-          { opacity: 0, transform: 'translateY(10px)' },
+          { opacity: 0, transform: 'translateY(16px)' },
           { opacity: 1, transform: 'none' },
         ],
-        { duration: 1100, delay: (delay || 0) + i * (step || 70), easing: OUT, fill: 'backwards' },
+        { duration: 1050, delay: (delay || 0) + i * (step || 70), easing: OUT, fill: 'backwards' },
       );
-    });
-  }
-  function leave(els, ms) {
-    return els.map(function (e) {
-      return e.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: ms || 300,
-        easing: 'ease-out',
-        fill: 'forwards',
-      });
     });
   }
   function roll(el) {
@@ -278,148 +279,100 @@
     $$('.nav-links a,.cs-back>span').forEach(roll);
   }
 
-  /* where the letters of a line really start: the block around a centred line is wider than its words */
-  function letters(el) {
-    var r = document.createRange();
-    r.selectNodeContents(el);
-    return r.getBoundingClientRect();
+  /* ---- pages. The browser takes a picture of the page before and after, and moves between the two:
+     nothing is measured or redrawn on the way. Browsers without it get a short fade */
+  var flown = false,
+    left = null,
+    byNav = false,
+    morph = !still && !!document.startViewTransition;
+  function seen(el) {
+    var r = el && el.getBoundingClientRect();
+    return !!r && r.height > 0 && r.bottom > 90 && r.top < innerHeight - 40;
   }
-
-  /* ---- pages */
-  var flown = false;
+  function change(kind, swap, tag) {
+    if (still) return swap();
+    if (!morph) {
+      var b = $('main');
+      b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 }).onfinish = function () {
+        swap();
+        b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
+      };
+      return;
+    }
+    var named = [];
+    function name(el, n) {
+      if (!seen(el)) return;
+      el.style.viewTransitionName = n;
+      named.push(el);
+    }
+    function clear() {
+      named.splice(0).forEach(function (e) {
+        e.style.viewTransitionName = '';
+      });
+    }
+    d.dataset.vt = kind;
+    var bar = $('.site-nav');
+    bar.style.viewTransitionName = 'nav';
+    if (tag) tag(name, false);
+    var vt = (change.now = document.startViewTransition(function () {
+      clear();
+      swap();
+      if (tag) tag(name, true);
+    }));
+    vt.ready.catch(function () {});
+    vt.finished.then(function () {
+      clear();
+      if (change.now !== vt) return;
+      delete d.dataset.vt;
+      bar.style.viewTransitionName = '';
+    });
+  }
+  function cardOf(id) {
+    var a = $('#p-work .card a[href="#' + id + '"]');
+    return a && a.closest('.card');
+  }
+  function parts(name, id, inside) {
+    var at = inside ? document.getElementById(id) : cardOf(id);
+    if (!at) return;
+    name($(inside ? '.cs-dev.cover .screen' : '.pic .screen', at), 'pic');
+    name($(inside ? 'h1' : '.pname', at), 'ttl');
+  }
   window.Motion = {
+    morph: morph,
+    back: null,
     page: function (from, to, swap) {
-      var t = ++token,
-        old = document.getElementById(from),
-        nu = document.getElementById(to),
-        s = src;
-      src = null;
-      flown = false;
-      if (lenis) lenis.stop();
-      var pic = null,
-        ttl = null,
-        frame = $('.cs-dev .body', nu),
-        r0 = null;
-      if (s && frame && s.pic) {
-        r0 = s.pic.getBoundingClientRect();
-        pic = document.createElement('div');
-        pic.className = 'fly ' + s.pic.parentNode.className;
-        pic.appendChild(s.pic.cloneNode(true));
-        var a0 = s.pic.getAnimations({ subtree: true })[0],
-          a1 = null;
-        if (s.pic.closest('.cover')) pic.style.width = r0.width + 'px';
-        document.body.appendChild(pic);
-        pic.style.transform = 'translate(' + r0.left + 'px,' + r0.top + 'px)';
-        if (a0) {
-          a1 = pic.getAnimations({ subtree: true }).filter(function (x) {
-            return x.animationName === a0.animationName;
-          })[0];
-          if (a1) a1.currentTime = a0.currentTime;
-        }
-      }
-      if (s && s.title) {
-        var r = letters(s.title),
-          cs = getComputedStyle(s.title);
-        ttl = document.createElement('div');
-        ttl.className = 'flyt';
-        ttl.textContent = s.title.textContent.trim();
-        ttl.style.fontSize = cs.fontSize;
-        document.body.appendChild(ttl);
-        ttl.style.transform = 'translate(' + r.left + 'px,' + (r.top + r.height / 2 - ttl.offsetHeight / 2) + 'px)';
-        s.title.style.visibility = 'hidden';
-      }
-      var foot = $(from === 'about' || from === 'contact' || from === 'home' ? '.finale' : '.site-footer'),
-        L = leave([old].concat(foot ? [foot] : []), pic || ttl ? 380 : 300);
-      wait(pic || ttl ? 400 : 300).then(function () {
-        if (t !== token) {
-          [pic, ttl].forEach(function (x) {
-            x && x.remove();
-          });
-          if (s && s.title) s.title.style.visibility = '';
-          return;
-        }
-        flown = pic || ttl ? { pic: !!pic, ttl: !!ttl } : false;
-        swap();
-        L.forEach(function (a) {
-          a.cancel();
-        });
-        if (s && s.title) s.title.style.visibility = '';
-        var end = [];
-        if (pic) {
-          var b = frame.getBoundingClientRect();
-          frame.style.visibility = 'hidden';
-          end.push(
-            pic
-              .animate(
-                [
-                  { transform: pic.style.transform },
-                  {
-                    transform: 'translate(' + b.left + 'px,' + b.top + 'px) scale(' + b.width / r0.width + ')',
-                  },
-                ],
-                { duration: 1050, easing: SLIDE, fill: 'forwards' },
-              )
-              .finished.then(function () {
-                if (a1) {
-                  var a2 = frame.getAnimations({ subtree: true })[0];
-                  if (a2) a2.currentTime = a1.currentTime;
-                }
-                frame.style.visibility = '';
-                pic.remove();
-              }),
-          );
-        }
-        if (ttl) {
-          var h = $('h1', nu),
-            q = letters(h),
-            k = parseFloat(getComputedStyle(h).fontSize) / parseFloat(ttl.style.fontSize),
-            y = q.top + q.height / 2 - (ttl.offsetHeight * k) / 2;
-          h.style.visibility = 'hidden';
-          end.push(
-            ttl
-              .animate([{ transform: ttl.style.transform }, { transform: 'translate(' + q.left + 'px,' + y + 'px) scale(' + k + ')' }], {
-                duration: 1050,
-                easing: SLIDE,
-                fill: 'forwards',
-              })
-              .finished.then(function () {
-                h.style.visibility = '';
-                ttl.remove();
-              }),
-          );
-        }
-        Promise.all(end).then(function () {
-          flown = false;
-        });
-      });
+      var isCase = function (x) {
+          return x.indexOf('case-') === 0;
+        },
+        back = to === 'home' && isCase(from) && !byNav;
+      if (from === 'home') left = { y: scrollY, id: to };
+      byNav = false;
+      change(
+        'page',
+        function () {
+          Motion.back = back ? from : null;
+          if (isCase(to) && from === 'home' && window.Cards) Cards.same(to);
+          swap();
+          Motion.back = null;
+        },
+        function (name, after) {
+          if (from === 'home' && isCase(to)) parts(name, to, after);
+          else if (back) parts(name, from, !after);
+          else if (isCase(from) && isCase(to)) name(after ? $('#' + to + ' h1') : $('#' + from + ' .cs-next .v'), 'ttl');
+        },
+      );
     },
-    words: function (swap) {
-      var v = cur(),
-        els = [v, $('.site-nav')].concat($('.floor-rail') || []);
-      els.forEach(function (e) {
-        e.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 220,
-          easing: 'ease-in',
-          fill: 'forwards',
-          id: 'w',
-        });
-      });
-      wait(230).then(function () {
-        swap();
-        els.forEach(function (e) {
-          e.getAnimations().forEach(function (a) {
-            if (a.id === 'w') a.cancel();
-          });
-          e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' });
-        });
-      });
+    /* coming back from a project: you stand where you left, beside its card */
+    place: function (id) {
+      var c = cardOf(id),
+        r = c.getBoundingClientRect(),
+        y = left && left.id === id ? left.y : Math.max(0, scrollY + r.top - Math.max(90, (innerHeight - r.height) / 2));
+      if (lenis) lenis.resize();
+      lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
     },
-    fade: function () {
-      d.classList.add('fading');
-      clearTimeout(Motion.f);
-      Motion.f = setTimeout(function () {
-        d.classList.remove('fading');
-      }, 760);
+    /* the same page in other words, or in another light */
+    swap: function (f) {
+      change('same', f);
     },
     top: function () {
       if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
@@ -435,9 +388,9 @@
       lenis
         ? lenis.scrollTo(el, {
             offset: el ? -84 : 0,
-            duration: 1.5,
+            duration: 1.45,
             easing: function (x) {
-              return x < 0.5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+              return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
             },
           })
         : el.scrollIntoView
@@ -445,14 +398,11 @@
           : scrollTo(0, 0);
     },
   };
-  /* remember which picture or title was clicked, so it can travel */
+  /* the menu always goes where it says. Every other way out of a project brings you back to its card */
   document.addEventListener(
     'click',
     function (e) {
-      var a = e.target.closest('a[href^="#case-"]');
-      if (!a || e.metaKey || e.ctrlKey) return;
-      if (a.closest('.proj')) src = { pic: $('.body', a.closest('.proj')) };
-      else if (a.classList.contains('cs-next')) src = { title: $('.v', a) };
+      if (e.target.closest('a')) byNav = !!e.target.closest('.site-nav a');
     },
     true,
   );
@@ -464,6 +414,7 @@
           es.forEach(function (e) {
             if (!e.isIntersecting) return;
             io.unobserve(e.target);
+            e.target.style.opacity = '';
             e.target.matches('h2') ? play(e.target) : soft([e.target]);
           });
         },
@@ -478,7 +429,15 @@
     var a = $('a[aria-current]', rail);
     if (a) car.style.transform = 'translateY(' + a.offsetTop + 'px)';
   }
-  function enter(v, first) {
+  /* what is still below the edge waits there, unseen, and comes up once */
+  function await1(x) {
+    if (x.met) return;
+    x.met = true;
+    if (x.getBoundingClientRect().top < innerHeight) return;
+    x.style.opacity = 0;
+    io.observe(x);
+  }
+  function enter(v, first, moved) {
     if (lenis) {
       lenis.start();
       lenis.resize();
@@ -487,27 +446,18 @@
     $$('.nav-links a[data-view-link]').forEach(roll);
     if (still) return;
     var s = document.getElementById(v),
-      h = $('h1', s),
-      cs = v.indexOf('case-') === 0,
-      D = first ? 620 : flown ? (v === 'home' ? -180 : 420) : 60;
-    if (!flown || !flown.ttl) focus(h, D);
-    var T = {
-      home: '.lede,.index,.low,.cards',
-      about: '.page-head .eyebrow,.page-head-side,.tower>.elevator,#floor-0',
-      contact: '.page-head .eyebrow,.page-head-side,.board',
-    };
-    soft($$(cs ? (flown && flown.pic ? '.cs-back,.cs-line,.cs-meta' : '.cs-back,.cs-line,.cs-dev,.cs-meta') : T[v], s), D + 260, 130);
-    $$('.floor:not(#floor-0) h2,.cando h2', s).forEach(function (x) {
-      split(x);
-      io.observe(x);
-    });
-    $$('.bullets li,.tiles3>div,.skills>div,.rows li,.rv,.duo>div,.reach>p', s).forEach(function (x) {
-      io.observe(x);
-    });
+      cs = v.indexOf('case-') === 0;
+    if (!moved) {
+      var D = first ? 260 : 420;
+      if (!flown) focus($('h1', s), D);
+      soft($$(cs ? '.cs-back,.cs-line,.cs-dev,.cs-meta' : '.lede,.index,.low,.cards', s), D + 160, 90);
+    }
+    $$('.floor:not(#floor-0) h2', s).forEach(split);
+    $$('.floor:not(#floor-0) h2,.bullets li,.skills>div,.rows li,.rv', s).forEach(await1);
   }
   var begun = false;
   document.addEventListener('page:enter', function (e) {
-    if (begun) enter(e.detail);
+    if (begun) enter(e.detail, false, true);
   });
   document.addEventListener('page:lang', function () {
     if (!begun) return;
@@ -571,8 +521,10 @@
     }
     if (p === dusk) return;
     dusk = p;
-    veil.forEach(function (x) {
-      x.style.opacity = p.toFixed(3);
+    later(function () {
+      veil.forEach(function (x) {
+        x.style.opacity = p.toFixed(3);
+      });
     });
   }
   addEventListener('scroll', evening, { passive: true });
@@ -597,6 +549,20 @@
       if (!still) p.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
     });
   });
+  /* stars, lanyard and moving pictures rest while they are off the screen */
+  if (!still) {
+    var rest = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (e) {
+          e.target.classList.toggle('asleep', !e.isIntersecting);
+        });
+      },
+      { rootMargin: '80px' },
+    );
+    $$('.finale,.floor,.elevator,.wall .card,.case .dev').forEach(function (x) {
+      rest.observe(x);
+    });
+  }
   /* choose what the device shows */
   $$('[data-try]').forEach(function (t) {
     var b = $$('.pick button', t),
@@ -636,33 +602,6 @@
   }
   chapters();
   document.addEventListener('page:lang', chapters);
-
-  /* how I worked: the step you are reading is lit, and its number waits beside it */
-  $$('.way').forEach(function (w) {
-    var big = document.createElement('i'),
-      li = $$('li', w);
-    big.className = 'nth';
-    big.setAttribute('aria-hidden', 'true');
-    $('h2', w).after(big);
-    function light(n) {
-      big.textContent = n + 1;
-      li.forEach(function (x, i) {
-        x.classList.toggle('on', i === n);
-      });
-    }
-    light(0);
-    var see = new IntersectionObserver(
-      function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) light(li.indexOf(e.target));
-        });
-      },
-      { rootMargin: '-46% 0px -52% 0px' },
-    );
-    li.forEach(function (x) {
-      see.observe(x);
-    });
-  });
 
   /* APEX: pull the strip sideways with a mouse, touch scrolls it by itself */
   (function () {

@@ -120,13 +120,29 @@
   function frame(t) {
     var dt = Math.min(0.05, (t - last) / 1000 || 0);
     last = t;
-    var asleep = lift === target && speed === 0 && rider.x === rider.home && waited > 0.5;
-    if (!asleep && box.offsetParent && !document.hidden) {
-      moveLift(dt);
-      sheet(car, 0, ground(lift) - 30);
+    moveLift(dt);
+    sheet(car, 0, ground(lift) - 30);
+    if (lift === target && speed === 0 && rider.x === rider.home && waited > 0.5) awake = false;
+    else if (inView) requestAnimationFrame(frame);
+    else {
+      awake = false;
+      place();
     }
+  }
+  var awake = false,
+    inView = false;
+  function wake() {
+    if (awake || still || !inView) return;
+    awake = true;
+    last = performance.now();
+    waited = 0;
     requestAnimationFrame(frame);
   }
+  if (!still)
+    new IntersectionObserver(function (e) {
+      inView = e[e.length - 1].isIntersecting;
+      inView ? wake() : place();
+    }).observe(box);
   function place() {
     lift = rider.f = target;
     rider.x = rider.home;
@@ -140,10 +156,10 @@
       rooms.forEach(function (r, i) {
         r.classList.toggle('is-on', i % 7 === f);
       });
-      if (still) place();
+      if (still || !inView) place();
+      else wake();
     },
   };
   place();
   window.Building.go(0);
-  if (!still) requestAnimationFrame(frame);
 })();

@@ -44,7 +44,7 @@
       return;
     }
     var first = current === null;
-    if (!first && !reduce && window.Motion && !route.go) {
+    if (!first && window.Motion && !route.go) {
       Motion.page(current, next, function () {
         route.go = 1;
         route();
@@ -53,6 +53,7 @@
       return;
     }
     current = next;
+    said = '';
     doc.setAttribute('data-view', next);
     $$('[data-view-link]').forEach(function (a) {
       if (a.getAttribute('data-view-link') === (CASES.indexOf(next) > -1 ? 'work' : next)) a.setAttribute('aria-current', 'page');
@@ -71,7 +72,8 @@
     }
     if (hooks.enter[next]) hooks.enter[next]();
     document.dispatchEvent(new CustomEvent('page:enter', { detail: next }));
-    if (place) window.Motion && !reduce ? Motion.at(spot(place)) : spot(place).scrollIntoView();
+    if (next === 'home' && window.Motion && Motion.back) Motion.place(Motion.back);
+    else if (place) window.Motion && !reduce ? Motion.at(spot(place)) : spot(place).scrollIntoView();
     where();
     var titles = {
       home: 'Victoria Esther | Computer Science student in Fribourg',
@@ -88,6 +90,7 @@
       return x.offsetParent;
     })[0];
   }
+  var said = '';
   function where() {
     var s = spot();
     if (current !== 'home' || !s) return;
@@ -96,6 +99,8 @@
         return $(q).getBoundingClientRect().top < innerHeight * 0.45;
       };
     if (doc.dataset.i === '3') now = up('#p-contact') ? 'contact' : up('#p-about') ? 'about' : now;
+    if (now === said) return;
+    said = now;
     $$('[data-view-link]').forEach(function (a) {
       a.getAttribute('data-view-link') === now ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     });
@@ -158,12 +163,14 @@
   themeBtns.forEach(function (tb) {
     tb.addEventListener('click', function () {
       var t = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      if (window.Motion) Motion.fade();
-      doc.setAttribute('data-theme', t);
+      var turn = function () {
+        doc.setAttribute('data-theme', t);
+        themeLabel();
+        var meta = $('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0F17' : '#FBFCFB');
+      };
       store('ve-theme2', t);
-      themeLabel();
-      var meta = $('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0F17' : '#FBFCFB');
+      window.Motion ? Motion.swap(turn) : turn();
     });
   });
 
@@ -207,7 +214,7 @@
       store('ve-lang', l);
       if (l === lang) return;
       if (window.Motion && !reduce)
-        Motion.words(function () {
+        Motion.swap(function () {
           applyLang(l);
         });
       else applyLang(l);
@@ -343,57 +350,55 @@
   if (board) {
     var ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     var flapsTimer = null;
-    var runBoard = function () {
-      var rows = $$('.flaps', board);
+    var line = function (row) {
+      return row.getAttribute('data-' + lang) || '';
+    };
+    var rows = $$('.flaps', board);
+    var setBoard = function (turning) {
+      clearInterval(flapsTimer);
       rows.forEach(function (row) {
-        var text = row.getAttribute('data-' + lang) || '';
-        row.setAttribute('aria-label', text);
-        row.innerHTML = '';
-        text.split(' ').forEach(function (word) {
-          var w = document.createElement('span');
-          w.className = 'fw';
-          w.setAttribute('aria-hidden', 'true');
-          for (var i = 0; i < word.length; i++) w.appendChild(document.createElement('i'));
-          row.appendChild(w);
+        row.setAttribute('aria-label', line(row));
+        row.innerHTML = line(row)
+          .split(' ')
+          .map(function (w) {
+            return '<span class="fw" aria-hidden="true">' + w.replace(/./g, '<i>$&</i>') + '</span>';
+          })
+          .join('');
+      });
+      if (!turning || reduce) return;
+      var cells = [];
+      rows.forEach(function (row, r) {
+        $$('i', row).forEach(function (c, i) {
+          cells.push({ c: c, to: c.textContent, at: 5 + Math.round(i * 0.9 + r * 3), n: i * 5 + r * 11 });
         });
       });
-      var t = reduce ? 999 : 0;
-      clearInterval(flapsTimer);
-      var draw = function () {
-        rows.forEach(function (row, r) {
-          var text = (row.getAttribute('data-' + lang) || '').replace(/ /g, '');
-          $$('i', row).forEach(function (c, i) {
-            var ready = t >= i * 1.3 + r * 4 + 6;
-            var ch = ready ? text[i] : ABC[(t * 7 + i * 13 + r * 5) % ABC.length];
-            if (c.textContent !== ch) {
-              c.textContent = ch;
-              if (!reduce)
-                c.animate(
-                  [
-                    { transform: 'rotateX(-70deg)', filter: 'brightness(.45)' },
-                    { transform: 'none', filter: 'none' },
-                  ],
-                  { duration: 80, easing: 'ease-out' },
-                );
-            }
-          });
+      var t = 0;
+      var turn = function () {
+        cells = cells.filter(function (x) {
+          if (t < x.at) {
+            x.c.textContent = ABC[(t * 7 + x.n) % ABC.length];
+            return true;
+          }
+          x.c.textContent = x.to;
+          x.c.animate([{ transform: 'rotateX(-80deg)' }, { transform: 'none' }], { duration: 160, easing: 'ease-out' });
+          return false;
         });
+        t++;
+        if (!cells.length) clearInterval(flapsTimer);
       };
-      draw();
-      if (!reduce)
-        flapsTimer = setInterval(function () {
-          t++;
-          draw();
-          if (t > 70) clearInterval(flapsTimer);
-        }, 80);
+      turn();
+      flapsTimer = setInterval(turn, 80);
     };
-    new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) runBoard();
-    }).observe(board);
+    new IntersectionObserver(
+      function (e) {
+        if (e[e.length - 1].isIntersecting) setBoard(true);
+      },
+      { threshold: 0.35 },
+    ).observe(board);
     hooks.lang.push(function () {
-      runBoard();
+      setBoard(false);
     });
-    runBoard();
+    setBoard(false);
   }
   var copyBtn = $('#copy-email');
   if (copyBtn) {
