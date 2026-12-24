@@ -319,7 +319,19 @@
       swap();
       if (tag) tag(name, true);
     }));
-    vt.ready.catch(function () {});
+    /* a browser that cannot take the picture in time is not kept waiting: it gets the short fade from then on */
+    var late = setTimeout(function () {
+      morph = Motion.morph = false;
+      vt.skipTransition();
+    }, 800);
+    vt.ready.then(
+      function () {
+        clearTimeout(late);
+      },
+      function () {
+        clearTimeout(late);
+      },
+    );
     vt.finished.then(function () {
       clear();
       if (change.now !== vt) return;
