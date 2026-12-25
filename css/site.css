@@ -8024,3 +8024,111 @@ html[data-end='1'][data-view='home'][data-theme='dark'] .night {
     order: 3;
   }
 }
+
+/* ==== project titles say what each project does ==== */
+.card h2 a {
+  display: block;
+  white-space: normal !important;
+}
+.card h2 .pname {
+  display: block;
+  width: fit-content;
+  margin-bottom: 5px;
+  font-size: var(--t-m);
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+  color: var(--muted);
+}
+.card h2 .line {
+  display: block;
+  text-wrap: balance;
+}
+.card h2 .one,
+.peek-w .one {
+  font-size: 1.14em;
+  line-height: 1;
+  padding-right: 0.02em;
+}
+
+.card h2 {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: baseline;
+}
+.card .words > .soft:not(.part) {
+  grid-area: 1 / 2;
+  align-self: baseline;
+}
+.nw {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .me h1 {
+    font-size: min(44px, 10.2vw) !important;
+  }
+  .me h1 > span {
+    display: block;
+    white-space: nowrap;
+  }
+  html[lang='fr'] .me h1 {
+    font-size: min(44px, 8.6vw) !important;
+  }
+}
+
+/* ==== Venaya, before and after ==== */
+.case .ba {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(16px, 1.8vw, 26px);
+  max-width: 1240px;
+  margin: 32px auto 0;
+}
+.ba figure {
+  margin: 0;
+}
+.ba figure > span {
+  display: block;
+  overflow: hidden;
+  height: clamp(300px, 54vh, 470px);
+  border-radius: 18px;
+}
+.ba-old img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.ba-new {
+  background: linear-gradient(150deg, #1f6b48, #0b3d28);
+}
+.ba-new img {
+  display: block;
+  width: min(68%, 250px);
+  height: auto;
+  margin: 30px auto 0;
+  border-radius: 26px;
+  box-shadow: 0 0 0 6px #0b0c0d;
+}
+.ba figcaption {
+  margin-top: 14px;
+  font-size: var(--t-s);
+  line-height: 1.42;
+  color: var(--muted);
+}
+.ba figcaption b {
+  font-weight: 400;
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .case .ba {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 26px;
+  }
+  .ba .ba-old {
+    height: 230px;
+  }
+  .ba .ba-new {
+    height: 360px;
+  }
+}
