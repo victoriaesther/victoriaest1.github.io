@@ -86,23 +86,12 @@ window.FRENCH = {
     'On m’y a initiée, et maintenant je regarde les courses. Je suis fan de Mercedes et de McLaren, et si je regarde, c’est aussi beaucoup pour les pilotes.',
   'a.next': 'Me contacter',
   'c.title': '<span class="muted">Votre équipe pourrait être</span> ma <span class="it">prochaine étape.</span>',
-  'c.intro':
-    'Je cherche un stage en développement logiciel, en gestion de projet IT ou autour de produits numériques. Le plus rapide pour me joindre, c’est l’e-mail.',
+  'c.intro': 'Je suis aussi ouverte aux postes proches. Le plus rapide pour me joindre, c’est l’e-mail.',
   'c.board': 'DÉPARTS · FRIBOURG',
-  'c.from': 'DÉPART',
-  'c.dest': 'DESTINATION',
-  'c.via': 'VIA',
-  'c.status': 'STATUT',
-  'c.when1': 'JUIN 2027',
-  'c.when2': 'JUIN 2027',
-  'c.when3': 'JUIN 2027',
-  'c.via1': 'STAGE · CH',
-  'c.via2': 'STAGE · CH',
-  'c.via3': 'STAGE · CH',
   'c.open1': 'OUVERT',
   'c.open2': 'OUVERT',
   'c.open3': 'OUVERT',
-  'c.foot': 'JUSQU’EN SEPTEMBRE 2027 · PARTOUT EN SUISSE',
+  'c.foot': 'DE JUIN À SEPTEMBRE 2027 · SUISSE OU À DISTANCE',
   'c.copy': 'Copier l’adresse',
   p1b0: 'Accueil',
   p1b1: 'Trouver une date',
@@ -320,7 +309,7 @@ Object.assign(window.FRENCH, {
   p4hl: 'Un abonnement en moins, un objectif plus tôt',
   p4short:
     'Noter chaque café, c’est là que la plupart des gens arrêtent de suivre leur argent. J’ai donc conçu une app pour suivre ses abonnements, sur iPhone et Android : elle prévient avant chaque renouvellement et montre combien de mois on gagne sur un objectif en s’en passant. Son site est en ligne avec une liste d’attente, et je développe l’app en ce moment.',
-  'h.open': 'Stage recherché, de juin à septembre 2027',
+  'h.open': 'Stage recherché en développement, projets IT et produits numériques, de juin à septembre 2027',
 });
 ['en', 'fr'].forEach(function (l) {
   var w = {
@@ -451,5 +440,5 @@ Object.assign(window.FRENCH, {
   'y.cerfs': 'La photo animalière demande de la patience, alors j’ai fait une page qu’on parcourt lentement.',
   'a.f1by': 'Photo de',
   'a.f1on': 'sur',
-  'h.open': 'Stage recherché, de juin à septembre 2027',
+  'h.open': 'Stage recherché en développement, projets IT et produits numériques, de juin à septembre 2027',
 });

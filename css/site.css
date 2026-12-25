@@ -8333,3 +8333,70 @@ html[data-end='1'][data-view='home'][data-theme='dark'] .night {
     transform: translateX(20px);
   }
 }
+
+.me .low .avail {
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+@media (max-width: 860px) {
+  .me .low .acts {
+    margin-top: 10px;
+  }
+}
+
+/* ==== the departures board says each thing once ==== */
+#contact .board-rows {
+  container-type: inline-size;
+}
+#contact .board-rows li {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  column-gap: 18px !important;
+}
+#contact .board-rows li:first-child {
+  border-top: 0;
+}
+@media (min-width: 861px) {
+  #contact .flaps {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+  #contact .fw {
+    margin-right: 0;
+  }
+  #contact .fw i {
+    --w: min(36px, calc((100cqw - 142px) / 22 - 3px));
+    width: var(--w) !important;
+    height: calc(var(--w) * 1.5) !important;
+    line-height: calc(var(--w) * 1.5) !important;
+    font-size: calc(var(--w) * 0.86) !important;
+  }
+}
+@media (min-width: 861px) {
+  :is(#home) #contact .page-head {
+    padding-bottom: 30px !important;
+  }
+  #home #contact .board {
+    margin-top: 0 !important;
+  }
+  #home .panel#contact {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+  }
+}
+@media (max-width: 860px) {
+  #contact .board-rows li {
+    grid-template-areas: 'flaps open';
+    align-items: end;
+  }
+  #contact .board-rows .open {
+    padding-bottom: 5px;
+  }
+  #contact .fw i {
+    width: min(20px, calc(100cqw / 14 - 2px));
+  }
+}
+/* the stars wait below the words, and get the end of the page for themselves */
+#sky {
+  -webkit-mask-image: linear-gradient(transparent var(--from, 100%), #000 calc(var(--from, 100%) + 200px));
+  mask-image: linear-gradient(transparent var(--from, 100%), #000 calc(var(--from, 100%) + 200px));
+}

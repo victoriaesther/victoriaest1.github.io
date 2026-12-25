@@ -101,12 +101,14 @@
         ? clamp((1.25 - fin.getBoundingClientRect().top / innerHeight) / 0.7) * 0.9
         : 0;
     if (!o && !dome.o) return;
-    var up = 'translate3d(0,' + (clamp(fin.getBoundingClientRect().top / innerHeight) * 60 - 60).toFixed(1) + 'px,0)';
+    var up = 'translate3d(0,' + (clamp(fin.getBoundingClientRect().top / innerHeight) * 60 - 60).toFixed(1) + 'px,0)',
+      from = fin.getBoundingClientRect().top.toFixed(0) + 'px';
     dome.o = o;
     later(function () {
       dome.style.visibility = o ? 'visible' : 'hidden';
       dome.style.opacity = o;
       dome.style.transform = up;
+      dome.style.setProperty('--from', from);
     });
   }
   addEventListener('scroll', drift, { passive: true });
@@ -166,6 +168,10 @@
     drift();
   }
   addEventListener('resize', close);
+  /* a window can grow without telling: the sky is drawn again at its new size, so stars stay round */
+  var grown = new ResizeObserver(stars);
+  grown.observe(sky);
+  grown.observe(dome);
   document.addEventListener('page:enter', function () {
     shown = false;
     setTimeout(close, 30);

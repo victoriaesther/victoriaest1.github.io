@@ -38,7 +38,14 @@
     if (!h1 || !h1.offsetParent) return;
     line(h1, (e) => [...e.children].filter((x) => x.textContent.trim()), innerHeight * 0.088);
     ['#about-title', '#contact-title'].forEach((s) => line($(s), (e) => [e], 110));
-    ['#about .page-head-side p', '#contact .page-head-side p'].forEach((s) => two($(s)));
+    two($('#about .page-head-side p'));
+    /* the contact line is short: one line when it stays large enough to read, two otherwise */
+    const c = $('#contact .page-head-side p');
+    line(c, (e) => [e], 26);
+    if (wide.matches && parseFloat(c.style.fontSize) < 17) {
+      c.style.removeProperty('text-wrap');
+      two(c);
+    }
   }
   let last = 0;
   addEventListener('resize', () => {
