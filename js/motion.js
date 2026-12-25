@@ -24,6 +24,10 @@
     })(performance.now());
   }
 
+  /* the menu is beside the page on a wide screen, and above it on a phone */
+  function gap() {
+    return innerWidth > 860 ? -28 : -84;
+  }
   var clamp = function (x) {
     return x < 0 ? 0 : x > 1 ? 1 : x;
   };
@@ -57,7 +61,7 @@
   window.lightTarget = function () {
     if (star) return star;
     var v = d.getAttribute('data-view');
-    return v === 'home' ? track() || landing() || atHome() : v === 'about' || v === 'contact' ? landing() : null;
+    return v === 'home' ? track() || landing() || atHome() : v.indexOf('case-') === 0 ? beside(v) : null;
   };
 
   /* ---- the last picture on About and Contact: the night over Fribourg */
@@ -392,14 +396,14 @@
     at: function (el) {
       if (lenis) {
         lenis.resize();
-        lenis.scrollTo(el, { offset: -84, immediate: true, force: true });
+        lenis.scrollTo(el, { offset: gap(), immediate: true, force: true });
       } else el.scrollIntoView();
     },
     to: function (el) {
       if (lenis) lenis.resize();
       lenis
         ? lenis.scrollTo(el, {
-            offset: el ? -84 : 0,
+            offset: el ? gap() : 0,
             duration: 1.45,
             easing: function (x) {
               return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -514,6 +518,45 @@
       t = { x: b.left, y: b.top, w: b.width, h: b.height };
     return innerWidth > 860 || performance.now() - landed < 1600 ? ease(t) : t;
   }
+  /* inside a project the sidebar lists its chapters, and the light stands beside the one you are reading */
+  var bar = $('.site-nav'),
+    toc = $('.toc ol'),
+    read = -1;
+  function heads(v) {
+    return $$('h2', document.getElementById(v)).filter(function (h) {
+      return !h.closest('.brief,.cs-next');
+    });
+  }
+  function reading() {
+    var v = d.getAttribute('data-view'),
+      k = -1;
+    if (innerWidth <= 860) return void (bar.style.transform = '');
+    if (v === 'home') {
+      /* at the end the name leaves together with the rest of the sidebar */
+      bar.style.transform = 'translateY(' + Math.min(0, $('.me').getBoundingClientRect().top) + 'px)';
+      return;
+    }
+    bar.style.transform = '';
+    heads(v).forEach(function (h, i) {
+      if (h.getBoundingClientRect().top < innerHeight * 0.42) k = i;
+    });
+    if (k === read) return;
+    read = k;
+    d.classList.toggle('reading', k > -1);
+    $$('button', toc).forEach(function (b, i) {
+      b.setAttribute('aria-current', i === k);
+      if (i === k && toc.scrollHeight > toc.clientHeight)
+        toc.scrollTo({ top: b.offsetTop - toc.offsetTop - toc.clientHeight / 2, behavior: still ? 'auto' : 'smooth' });
+    });
+  }
+  function beside(v) {
+    if (innerWidth <= 860) return null;
+    var i = read > -1 && $$('i', toc)[read],
+      b = (i || $('h1 .dock', document.getElementById(v)) || bar).getBoundingClientRect();
+    return ease({ x: b.left, y: b.top, w: b.width, h: b.height });
+  }
+  addEventListener('scroll', reading, { passive: true });
+  addEventListener('resize', reading);
   $$('.index button').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.dataset.k;
@@ -581,29 +624,39 @@
     });
   });
 
-  /* the chapters of each case study, taken from its own headings */
+  /* the chapters of each case study, taken from its own headings: in the page on a phone, in the sidebar on a wide screen */
+  function list(ol, H, mark) {
+    ol.textContent = '';
+    H.forEach(function (h) {
+      var li = document.createElement('li'),
+        b = document.createElement('button'),
+        s = document.createElement('span');
+      b.type = 'button';
+      s.textContent = h.textContent.trim();
+      if (mark) b.appendChild(document.createElement('i'));
+      b.appendChild(s);
+      b.addEventListener('click', function () {
+        h.setAttribute('tabindex', '-1');
+        h.focus({ preventScroll: true });
+        Motion.to(h);
+      });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+  }
   function chapters() {
     $$('.case').forEach(function (c) {
-      var ol = $('.chapters ol', c);
-      ol.textContent = '';
-      $$('h2', c).forEach(function (h) {
-        if (h.closest('.brief,.cs-next')) return;
-        var li = document.createElement('li'),
-          b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = h.textContent.trim();
-        b.addEventListener('click', function () {
-          h.setAttribute('tabindex', '-1');
-          h.focus({ preventScroll: true });
-          Motion.to(h);
-        });
-        li.appendChild(b);
-        ol.appendChild(li);
-      });
+      list($('.chapters ol', c), heads(c.id));
     });
+    var v = d.getAttribute('data-view');
+    if (v.indexOf('case-') === 0) list(toc, heads(v), true);
+    toc.scrollTop = 0;
+    read = -2;
+    reading();
   }
   chapters();
   document.addEventListener('page:lang', chapters);
+  document.addEventListener('page:enter', chapters);
 
   /* APEX: pull the strip sideways with a mouse, touch scrolls it by itself */
   (function () {
