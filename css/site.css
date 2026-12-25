@@ -8400,3 +8400,157 @@ html[data-end='1'][data-view='home'][data-theme='dark'] .night {
   -webkit-mask-image: linear-gradient(transparent var(--from, 100%), #000 calc(var(--from, 100%) + 200px));
   mask-image: linear-gradient(transparent var(--from, 100%), #000 calc(var(--from, 100%) + 200px));
 }
+
+/* ==== About: small logos, tools in colour, compact certificates ==== */
+/* Safari lifts words whose box is cut with overflow, so the box is cut with clip-path */
+.w {
+  overflow: visible !important;
+  clip-path: inset(0);
+}
+#about .floor-k {
+  margin-bottom: 16px;
+}
+.fh {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.plq {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+}
+html:not([data-theme='dark']) .plq {
+  box-shadow: inset 0 0 0 1px rgba(20, 22, 26, 0.1);
+}
+.plq img,
+.plq svg {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+.p-jef img {
+  width: 100%;
+  height: 100%;
+}
+.p-uni img {
+  height: 32px;
+}
+.p-vl img {
+  height: 36px;
+}
+.p-g svg {
+  height: 25px;
+}
+.p-ibm svg {
+  height: 15px;
+  color: #0f62fe;
+}
+.p-ibm svg * {
+  fill: #0f62fe;
+}
+#about .fh + .floor-sub {
+  margin-top: 12px;
+}
+.tl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(22px, 2.6vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tl li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 15px 0 12px;
+  border-radius: 99px;
+  background: var(--tile);
+  color: var(--ink);
+  font-size: var(--t-s);
+  letter-spacing: -0.015em;
+}
+.tl svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+.tl svg.ln {
+  fill: none;
+  stroke: #6fa8dc;
+  stroke-width: 1.8;
+}
+.tl svg.wp {
+  fill: #3f9fcb;
+}
+.tl svg.js {
+  fill: #000;
+  border-radius: 3px;
+}
+html:not([data-theme='dark']) .tl svg.ln {
+  stroke: #2f6fa8;
+}
+html:not([data-theme='dark']) .tl svg.wp {
+  fill: #21759b;
+}
+#about article .chips {
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+.ce {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: clamp(22px, 2.6vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ce li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 14px;
+  border-radius: 16px;
+  background: var(--tile);
+}
+#about .ce h3 {
+  margin: 0;
+  font: 400 var(--t-s)/1.3 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 15em;
+}
+.ce p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.me h1, .page-head h2, .page-head p),
+  :is(.me h1, .page-head h2, .page-head p) * {
+    transition: none !important;
+  }
+}
+@media (max-width: 860px) {
+  .fh {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .fh .chip {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .ce {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

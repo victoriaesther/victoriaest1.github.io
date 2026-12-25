@@ -30,6 +30,9 @@ window.FRENCH = {
   'a.intro':
     'J’adore coder, et je suis tout aussi curieuse de psychologie UX et de design centré sur l’humain : comment les gens pensent, ce qu’ils attendent, et là où ils hésitent.',
   'a.k0': 'DERNIER ÉTAGE',
+  'x.t': 'Mes <span class="it">outils</span>',
+  'x.s': 'Ce que <span class="it">j’apporte</span>',
+  'x.sk': 'COMPÉTENCES',
   'a.k1': 'EXPÉRIENCE',
   'a.k2': 'FORMATION',
   'a.k3': 'BOÎTE À OUTILS',
@@ -89,7 +92,7 @@ window.FRENCH = {
   'a.f1p':
     'On m’y a initiée, et maintenant je regarde les courses. Je suis fan de Mercedes et de McLaren, et si je regarde, c’est aussi beaucoup pour les pilotes.',
   'a.next': 'Me contacter',
-  'c.title': '<span class="muted">Votre équipe pourrait être</span> ma <span class="it">prochaine étape.</span>',
+  'c.title': 'Votre équipe pourrait être ma <span class="it">prochaine étape.</span>',
   'c.intro': 'Je suis aussi ouverte aux postes proches. Le plus rapide pour me joindre, c’est l’e-mail.',
   'c.board': 'DÉPARTS · FRIBOURG',
   'c.open1': 'OUVERT',
