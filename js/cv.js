@@ -132,10 +132,25 @@
       'ski',
       '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
       t('Skills', 'Compétences'),
-      chips('Code', ['Java', 'JavaScript', 'Python', 'React', 'HTML / CSS', 'SQL']) +
-        chips('Design', ['Figma', t('Prototyping', 'Prototypage'), 'Design systems']) +
+      chips('Code', ['Java', 'JavaScript', 'TypeScript', 'Python', 'React', 'Next.js', 'HTML / CSS', 'Tailwind CSS', 'SQL']) +
+        chips('Design', [
+          'Figma',
+          'Canva',
+          t('Wireframing', 'Wireframes'),
+          t('Prototyping', 'Prototypage'),
+          t('User flows', 'Parcours utilisateurs'),
+          'Design systems',
+          t('Accessibility', 'Accessibilité'),
+        ]) +
         chips(t('Project work', 'Gestion de projet'), [t('Requirements', 'Besoins'), t('Scoping', 'Périmètre'), 'Coordination']) +
-        chips(t('Tools', 'Outils'), ['Git', 'Vercel', 'Supabase', 'Notion', 'WordPress']),
+        chips(t('Tools', 'Outils'), [
+          'Git',
+          'Vercel',
+          'Supabase',
+          'Notion',
+          'WordPress',
+          t('AI tools (Claude Code)', 'Outils IA (Claude Code)'),
+        ]),
     ) +
     box(
       'lan',
