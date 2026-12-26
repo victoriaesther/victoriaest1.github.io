@@ -46,8 +46,8 @@
     '" target="_blank" rel="noopener">LinkedIn</a></div></header>' +
     '<div class="cv-hi"><img src="img/portrait.webp" alt="" width="720" height="900" /><p>' +
     t(
-      'I’m from Dublin, and I take digital products from first idea to launch: Figma first, then code. I’m looking for an internship from June to September 2027, in software development, IT project management or digital products.',
-      'Je viens de Dublin, et j’emmène des produits numériques de la première idée au lancement : d’abord Figma, puis le code. Je cherche un stage de juin à septembre 2027, en développement, en gestion de projet IT ou en produit numérique.',
+      'I’m from Dublin, and I take digital products from first idea to launch: Figma first, then code. I’m open to internships, working-student positions and long-term part-time roles in software development, IT project management or digital products.',
+      'Je viens de Dublin, et j’emmène des produits numériques de la première idée au lancement : d’abord Figma, puis le code. Je suis ouverte aux stages, aux jobs étudiants et aux postes à temps partiel de longue durée, en développement, en gestion de projet IT ou en produit numérique.',
     ) +
     '</p></div>' +
     '<div class="cv-cols"><div>' +

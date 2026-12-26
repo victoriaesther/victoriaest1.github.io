@@ -8554,3 +8554,6 @@ html:not([data-theme='dark']) .tl svg.wp {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.cs-src { margin-top: 14px; }
+.cs-src a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
