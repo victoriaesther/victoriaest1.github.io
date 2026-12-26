@@ -6,7 +6,6 @@ window.FRENCH = {
   'n.work': 'Projets',
   'n.about': 'À propos',
   'n.contact': 'Contact',
-  menu: 'Menu',
   'cs.back': 'Tous les projets',
   'cs.next': 'Projet suivant',
   'a.code': 'Le vrai code de l’ascenseur de la page d’accueil',

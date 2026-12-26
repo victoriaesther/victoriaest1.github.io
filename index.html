@@ -12,7 +12,9 @@
     <script src="js/boot.js"></script>
     <link rel="stylesheet" href="css/site.css" />
     <link rel="canonical" href="https://victoriaesther.com/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Victoria Esther" />
@@ -51,6 +53,9 @@
     <nav class="site-nav" aria-label="Main navigation">
       <i class="nd" aria-hidden="true"></i>
       <a href="#home" class="nav-logo"
+        ><svg class="logo-mark" viewBox="13.25 25.25 73.5 49.5" aria-hidden="true">
+          <path d="M17 29 36 71 55 29H83M36 71H83" />
+          <path class="p" d="M54 50H76" /></svg
         ><span class="logo-name">Victoria Esther</span><span class="logo-role" data-i18n="role">Design and code</span></a
       >
       <ul class="nav-links" id="primary-nav">
@@ -103,7 +108,9 @@
             <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" />
           </svg>
         </button>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-i18n="menu">Menu</button>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
       </div>
     </nav>
 
