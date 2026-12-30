@@ -1410,12 +1410,14 @@ html[data-view] {
   box-shadow: inset 0 -1px currentColor;
 }
 
+#case-scennari,
 #case-scennari-plan,
 #case-apex,
 #case-deer,
 #case-venaya {
   display: none;
 }
+html[data-view='case-scennari'] #case-scennari,
 html[data-view='case-scennari-plan'] #case-scennari-plan,
 html[data-view='case-apex'] #case-apex,
 html[data-view='case-deer'] #case-deer,
@@ -5201,6 +5203,12 @@ html[data-end='1'][data-view='home'] .fin-row {
     radial-gradient(80% 90% at 12% 8%, var(--c1), transparent 70%), radial-gradient(75% 90% at 92% 14%, var(--c2), transparent 70%),
     radial-gradient(90% 90% at 70% 105%, var(--c3), transparent 72%);
 }
+.stage[data-p='scennari'] {
+  --c0: #3b3f86;
+  --c1: #b9b0f4;
+  --c2: #e9c98a;
+  --c3: #15183b;
+}
 .stage[data-p='plan'] {
   --c0: #a99cf0;
   --c1: #d9d0ff;
@@ -5233,6 +5241,7 @@ html[data-end='1'][data-view='home'] .fin-row {
     0 90px 140px rgba(14, 10, 40, 0.3);
   rotate: -3deg;
 }
+/* phones */
 .stage[data-p='venaya'] .app,
 .stage[data-p='apex'] .app {
   rotate: 4deg;
@@ -5241,6 +5250,60 @@ html[data-end='1'][data-view='home'] .fin-row {
     0 0 0 9px #0c0d0f,
     0 40px 80px rgba(6, 20, 12, 0.42),
     0 0 0 10px rgba(255, 255, 255, 0.16);
+}
+
+/* Scennari */
+.stage .a-scennari {
+  overflow: hidden;
+  background: #fafafa;
+}
+.stage .a-scennari img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stage .a-scennari .s,
+.stage .a-scennari.slim .w {
+  display: none;
+}
+.stage .a-scennari.slim .s {
+  display: block;
+}
+.stage .a-scennari .hp-p {
+  transition: transform 1.9s cubic-bezier(0.62, 0, 0.18, 1);
+}
+.stage .a-scennari .hp-h {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  overflow: hidden;
+}
+.stage .a-scennari.slim .hp-h {
+  height: 58px;
+}
+.stage .a-scennari[data-s='1'] .hp-p {
+  transform: translateY(-625px);
+}
+.stage .a-scennari[data-s='2'] .hp-p {
+  transform: translateY(-1310px);
+}
+.stage .a-scennari[data-s='3'] .hp-p {
+  transform: translateY(-2065px);
+}
+.stage .a-scennari[data-s='4'] .hp-p {
+  transform: translateY(-2735px);
+}
+.stage .a-scennari.slim[data-s='1'] .hp-p {
+  transform: translateY(-745px);
+}
+.stage .a-scennari.slim[data-s='2'] .hp-p {
+  transform: translateY(-1310px);
+}
+.stage .a-scennari.slim[data-s='3'] .hp-p {
+  transform: translateY(-2195px);
+}
+.stage .a-scennari.slim[data-s='4'] .hp-p {
+  transform: translateY(-3040px);
 }
 
 /* Scennari Plan */
@@ -5914,6 +5977,12 @@ html[data-end='1'][data-view='home'] .fin-row {
 /* ==== each case study keeps the colour of its card */
 .case {
   --tone: var(--ink);
+}
+html[data-theme='dark'] [data-tone='scennari'] {
+  --tone: #e6cb95;
+}
+html:not([data-theme='dark']) [data-tone='scennari'] {
+  --tone: #2c3070;
 }
 html[data-theme='dark'] [data-tone='plan'] {
   --tone: #c3b8ff;
@@ -8555,8 +8624,16 @@ html:not([data-theme='dark']) .tl svg.wp {
   }
 }
 
-.cs-src { margin-top: 14px; }
-.cs-src a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
+.cs-src {
+  margin-top: 14px;
+}
+.cs-src a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
 
 /* Logo and menu button (phones and small tablets) */
 .logo-mark {
@@ -8630,5 +8707,160 @@ html:not([data-theme='dark']) .tl svg.wp {
 @media (prefers-reduced-motion: reduce) {
   .bars i {
     transition: none;
+  }
+}
+
+/* ==== deeper case studies ==== */
+.brief .ps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px clamp(24px, 4vw, 64px);
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.ps dt,
+.rivals dt,
+.fixes dt {
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.ps dd {
+  margin: 8px 0 0;
+  font-size: var(--t-m);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.fixes,
+.rivals,
+.tour {
+  max-width: 1000px;
+  margin: 64px auto 0;
+}
+.rivals,
+.tour {
+  margin-top: 32px;
+}
+.case .fixes h2 {
+  margin: 0 0 24px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.fixes h3,
+.rivals h3 {
+  margin: 0;
+  font: 400 var(--t-m)/1.3 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.fixes article,
+.rivals article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 12px clamp(20px, 3vw, 44px);
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.fixes dl,
+.rivals dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px clamp(20px, 3vw, 44px);
+  margin: 0;
+}
+.rivals dl {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px clamp(18px, 2vw, 30px);
+}
+.fixes dd,
+.rivals dd {
+  margin: 5px 0 0;
+  font-size: var(--t-s);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.fixes div + div dd,
+.rivals .ours dd {
+  color: var(--ink);
+}
+.fixes div + div dt,
+.rivals .ours dt {
+  color: var(--tone);
+}
+.rivals .cs-src {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-xs);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.tour .pick {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: 4px 26px;
+  margin: 0 0 18px;
+}
+.tour .screen {
+  aspect-ratio: 1500 / 938;
+}
+.tour .screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.tour .says {
+  margin-top: 18px;
+}
+.tour .says p {
+  max-width: 44em;
+  margin: 0;
+  font-size: var(--t-s);
+  line-height: 1.48;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.tour .says b {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+@media (max-width: 1080px) {
+  .rivals article {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .brief .ps,
+  .fixes article,
+  .fixes dl,
+  .rivals dl {
+    grid-template-columns: 1fr;
+  }
+  .tour .pick {
+    gap: 2px 20px;
+  }
+}
+
+.case .fixes h2 {
+  font-size: var(--t-xl);
+}
+.brief .ps {
+  margin-top: 26px;
+}
+@media (min-width: 861px) {
+  #case-scennari .three > div,
+  #case-scennari .way:has(li:nth-child(3):last-child) ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

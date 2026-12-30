@@ -2,10 +2,14 @@
 (function () {
   const d = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SIZE = { plan: [1200, 836], cerfs: [1400, 900], venaya: [390, 640], apex: [390, 844] };
+  const SIZE = { scennari: [1240, 775], plan: [1200, 836], cerfs: [1400, 900], venaya: [390, 640], apex: [390, 844] };
   const ic = (p) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
   const face = (l) => '<i class="fa">' + l + '</i>';
   const APP = {
+    scennari: [
+      '<div class="hp-p"><img class="w" src="img/sc-homepage.webp" alt="" width="1700" height="5200" loading="lazy" /><img class="s" src="img/sc-homepage-s.webp" alt="" width="1140" height="6750" loading="lazy" /></div>',
+      '<div class="hp-h"><img class="w" src="img/sc-homepage.webp" alt="" width="1700" height="5200" loading="lazy" /><img class="s" src="img/sc-homepage-s.webp" alt="" width="1140" height="6750" loading="lazy" /></div>',
+    ].join(''),
     plan:
       '<header><b>Scennari <span>plan</span></b><nav>Your plans<span>Resources</span></nav><em>New plan</em></header>' +
       '<div class="pl-in"><section class="pl-a"><small>Find a time</small><h4>When are you free?</h4><div class="pl-g"><i></i><u>Fri</u><u>Sat</u><u>Sun</u><u>Mon</u>' +
@@ -132,6 +136,11 @@
   const sunday = (k) => Array.from({ length: 16 }, (x, i) => k && i % 4 === 2);
   const P = (s, free, votes) => (a, o) => plan(a, (o.st = { s, free: sunday(free), votes, me: null }));
 
+  /* ---- Scennari: its real homepage, one section after the other */
+  const H = (n) => (a, o) => {
+    a.dataset.s = o.st = n;
+  };
+
   /* ---- Venaya: €1,540 still to save for Japan at €60 a month, plus whatever is stopped */
   const COST = [49, 18, 13, 12, 11];
   const venaya = (a, off, tap) => {
@@ -183,6 +192,13 @@
 
   /* each app is a list of moments: [how long it lasts, what happens] */
   const PLAY = {
+    scennari: [
+      [4200, H(0)],
+      [3800, H(1)],
+      [3800, H(2)],
+      [3800, H(3)],
+      [3800, H(4)],
+    ],
     plan: [
       [500, P(0, 0, [0, 0, 0])],
       [1700, P(1, 1, [0, 0, 0])],
@@ -217,10 +233,14 @@
       [2600, C(0)],
     ],
   };
-  const REST = { plan: 7, venaya: 1, apex: 4, cerfs: 0 };
+  const REST = { scennari: 0, plan: 7, venaya: 1, apex: 4, cerfs: 0 };
 
   /* someone takes over: what a tap on the screen does */
   const HAND = {
+    scennari: (a, o) => {
+      a.dataset.s = o.st = (o.st + 1) % 5;
+      return true;
+    },
     plan: (a, o, t) => {
       const c = t.closest('.pl-g s'),
         v = t.closest('.pl-o');
@@ -260,8 +280,20 @@
     },
   };
   const HINT = {
-    en: { plan: 'Tap an answer', venaya: 'Stop a subscription', apex: 'Tap a driver', cerfs: 'Tap to wander' },
-    fr: { plan: 'Touchez une réponse', venaya: 'Arrêtez un abonnement', apex: 'Touchez un pilote', cerfs: 'Touchez pour avancer' },
+    en: {
+      scennari: 'Tap to look around',
+      plan: 'Tap an answer',
+      venaya: 'Stop a subscription',
+      apex: 'Tap a driver',
+      cerfs: 'Tap to wander',
+    },
+    fr: {
+      scennari: 'Touchez pour parcourir',
+      plan: 'Touchez une réponse',
+      venaya: 'Arrêtez un abonnement',
+      apex: 'Touchez un pilote',
+      cerfs: 'Touchez pour avancer',
+    },
   };
   const all = [];
   function mount(box, pic, key, small, name) {
@@ -316,10 +348,10 @@
         H = $(pic, '.screen').clientHeight;
       if (!W || !H) return;
       /* on a narrow picture the plan stands upright, so that a finger can reach a day */
-      const slim = key === 'plan' && W < 560;
+      const slim = (key === 'plan' || key === 'scennari') && W < 560;
       app.classList.toggle('slim', slim);
-      const w = slim ? 600 : SIZE[key][0],
-        h = slim ? 790 : SIZE[key][1],
+      const w = slim ? (key === 'plan' ? 600 : 760) : SIZE[key][0],
+        h = slim ? (key === 'plan' ? 790 : 860) : SIZE[key][1],
         wide = w > h;
       app.style.width = w + 'px';
       app.style.height = h + 'px';
@@ -484,9 +516,9 @@
       close();
     });
   }
-  const KEYS = ['plan', 'venaya', 'apex', 'cerfs'];
-  $$(document, '#p-work .card').forEach((c, n) => mount(c, $(c, '.pic'), KEYS[n], n > 1, $(c, 'h2 a').dataset.name));
-  ['scennari-plan', 'venaya', 'apex', 'deer'].forEach((id, n) => {
+  const KEYS = ['scennari', 'plan', 'venaya', 'apex', 'cerfs'];
+  $$(document, '#p-work .card').forEach((c, n) => mount(c, $(c, '.pic'), KEYS[n], n > 2, $(c, 'h2 a').dataset.name));
+  ['scennari', 'scennari-plan', 'venaya', 'apex', 'deer'].forEach((id, n) => {
     const s = document.getElementById('case-' + id),
       c = $(s, '.cs-dev.cover');
     s.dataset.tone = KEYS[n];

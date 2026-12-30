@@ -25,7 +25,7 @@
   var hooks = { enter: {}, lang: [] };
 
   // Views
-  var CASES = ['case-scennari-plan', 'case-apex', 'case-deer', 'case-venaya'];
+  var CASES = ['case-scennari', 'case-scennari-plan', 'case-apex', 'case-deer', 'case-venaya'];
   var VIEWS = ['home', 'work', 'about', 'contact'].concat(CASES);
   var current = null;
   function route() {

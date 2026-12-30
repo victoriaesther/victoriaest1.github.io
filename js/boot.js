@@ -6,7 +6,7 @@
   if (d.getAttribute('data-page') !== 'case') {
     d.setAttribute(
       'data-view',
-      ['home', 'work', 'about', 'contact'].indexOf(h) > -1 || /^case-(scennari-plan|apex|deer|venaya)$/.test(h) ? h : 'home',
+      ['home', 'work', 'about', 'contact'].indexOf(h) > -1 || /^case-(scennari|scennari-plan|apex|deer|venaya)$/.test(h) ? h : 'home',
     );
   }
   var store = {};
